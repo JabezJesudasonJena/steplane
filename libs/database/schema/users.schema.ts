@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, uuid,  } from 'drizzle-orm/pg-core';
+import { index, pgTable, text, timestamp, uuid} from 'drizzle-orm/pg-core';
 
 
 export const users = pgTable('users', {
@@ -9,5 +9,10 @@ export const users = pgTable('users', {
 
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow()
-});
+}, (table) => ([
+    index("name_id").on(table.id),
+    index("name_email").on(table.email)
+])
+
+);
 
