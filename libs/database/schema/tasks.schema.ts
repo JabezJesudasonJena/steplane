@@ -1,4 +1,4 @@
-import {pgTable, text, timestamp, uuid} from 'drizzle-orm/pg-core'
+import {index, pgTable, text, timestamp, uuid} from 'drizzle-orm/pg-core'
 
 import {projects} from './index.js'
 
@@ -11,4 +11,7 @@ export const tasks = pgTable('tasks', {
 
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
-})
+}, (table) => [
+    index("tasks_projectid_idx").on(table.projectId),
+    index("tasks_name_idx").on(table.name)
+])

@@ -9,10 +9,9 @@ export const users = pgTable('users', {
 
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow()
-}, (table) => ([
-    index("name_id").on(table.id),
-    index("name_email").on(table.email)
-])
+}, (table) => [
+    index("users_name_idx").on(table.id),
+    index("users_email_idx").on(table.email)
+]);
 
-);
 
