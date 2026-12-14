@@ -1,19 +1,25 @@
 import { Injectable, OnModuleInit, Logger, OnModuleDestroy } from '@nestjs/common';
 import {Pool} from 'pg';
 import {drizzle, NodePgDatabase} from 'drizzle-orm/node-postgres';
+import * as schema from '../schema/index.js';
+import { defineRelations } from 'drizzle-orm/relations';
+import { relations } from './relations.service.js';
+
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
+
     private readonly logger = new Logger();
     private readonly maxRetryAttempts = 3;
-    private readonly readOnlyDelayMs: 5000;
+    private readonly readOnlyDelayMs = 5000;
 
+        
     private pool: Pool;
-    public db: NodePgDatabase;
+    public db: NodePgDatabase<typeof relations>;
 
     constructor() {
-        this.pool = new Pool({ connectionString: process.env.DATABASE_URL });
-        this.db = drizzle({client: this.pool});
+        this.pool = new Pool({ connectionString: process.env.DATABASE_URL || 'postgresql://steplane:steplane@localhost:5432/steplane?sslmode=disable' });
+        this.db = drizzle({client: this.pool, relations});
     }
 
     async onModuleInit() {
@@ -34,5 +40,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
     async onModuleDestroy() {
         await this.pool.end();
+    }
+
+    get schema() {
+        return schema;
     }
 }

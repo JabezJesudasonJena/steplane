@@ -1,0 +1,274 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c2375381-21ea-44c1-93be-64f22b954b0c",
+  "prevIds": [
+    "5427be4c-6c6c-43fc-be5c-bc17565771c4"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tasks_assignees"
+      ],
+      "writes": [
+        "s|tbl|public.tasks_assignees",
+        "n|tbl|public.tasks_assignees",
+        "e|tbl|public.tasks_assignees",
+        "n|rel|public.tasks_assignees",
+        "n|type|public.tasks_assignees",
+        "n|rel|public.tasks_assignees_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tasks_assignees",
+        "tasks_assignees_taskid_idx"
+      ],
+      "writes": [
+        "s|idx|public.tasks_assignees_taskid_idx",
+        "n|idx|public.tasks_assignees_taskid_idx",
+        "e|idx|public.tasks_assignees_taskid_idx",
+        "n|rel|public.tasks_assignees_taskid_idx"
+      ],
+      "reads": [
+        "n|tbl|public.tasks_assignees",
+        "n|sch|public",
+        "n|col|public.tasks_assignees.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tasks_assignees",
+        "tasks_assignees_userid_idx"
+      ],
+      "writes": [
+        "s|idx|public.tasks_assignees_userid_idx",
+        "n|idx|public.tasks_assignees_userid_idx",
+        "e|idx|public.tasks_assignees_userid_idx",
+        "n|rel|public.tasks_assignees_userid_idx"
+      ],
+      "reads": [
+        "n|tbl|public.tasks_assignees",
+        "n|sch|public",
+        "n|col|public.tasks_assignees.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tasks_assignees"
+      ],
+      "writes": [
+        "s|fk|public.tasks_assignees.tasks_assignees_task_id_tasks_id_fkey",
+        "n|fk|public.tasks_assignees.tasks_assignees_task_id_tasks_id_fkey",
+        "e|fk|public.tasks_assignees.tasks_assignees_task_id_tasks_id_fkey",
+        "n|con|public.tasks_assignees.tasks_assignees_task_id_tasks_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tasks_assignees",
+        "n|sch|public",
+        "n|tbl|public.tasks",
+        "n|sch|public",
+        "n|col|public.tasks_assignees.task_id",
+        "n|col|public.tasks.id",
+        "e|uniqueness|public.tasks.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tasks_assignees"
+      ],
+      "writes": [
+        "s|fk|public.tasks_assignees.tasks_assignees_user_id_users_id_fkey",
+        "n|fk|public.tasks_assignees.tasks_assignees_user_id_users_id_fkey",
+        "e|fk|public.tasks_assignees.tasks_assignees_user_id_users_id_fkey",
+        "n|con|public.tasks_assignees.tasks_assignees_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tasks_assignees",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.tasks_assignees.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tasks_assignees",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "task_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "tasks_assignees_taskid_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "task_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "tasks_assignees_userid_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "tasks_assignees_task_id_tasks_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "task_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tasks",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "tasks_assignees_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tasks_assignees",
+        "name": "tasks_assignees_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

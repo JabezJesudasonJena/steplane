@@ -28,6 +28,12 @@
       ],
       "@app/database/*": [
         "./libs/database/src/*"
+      ],
+      "@app/proto": [
+        "./libs/proto/src/index.ts"
+      ],
+      "@app/proto/*": [
+        "./libs/proto/src/*"
       ]
     }
   },
