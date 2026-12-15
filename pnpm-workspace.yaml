@@ -1,2 +1,6 @@
 allowBuilds:
+  bcrypt: true
   protobufjs: false
+permissions:
+  drizzle-kit:
+    skills: false
