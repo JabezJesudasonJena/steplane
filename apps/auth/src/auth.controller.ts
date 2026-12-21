@@ -3,7 +3,6 @@ import { AuthService } from './auth.service.js';
 import { GrpcMethod } from '@nestjs/microservices';
 import { CreateAuthDto } from './dto/create-user.dto.js';
 import { LoginAuthDto } from './dto/login-user.dto.js';
-import { AuthGuard } from '@nestjs/passport';
 
 @Controller()
 export class AuthController {
@@ -22,10 +21,10 @@ export class AuthController {
   }
 
   @GrpcMethod('AuthService', 'Me')
-  async tokenRequest(request: { user_id: string }) {
+  async tokenRequest(request: { userId: string }) {
     console.log('Received request for user info:', request);
-    const { user_id } = request;
-    return await this.authService.me(user_id);
+    const { userId } = request;
+    return await this.authService.me(userId);
   }
 
 }

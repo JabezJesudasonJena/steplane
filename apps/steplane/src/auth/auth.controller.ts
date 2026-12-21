@@ -57,7 +57,7 @@ interface AuthServiceClient {
     password: string;
   }): Observable<{accessToken: string }>
   me(data: {
-    user_id: string;
+    userId: string;
   }): Observable<{ userId: string; email: string }>
 }
 
@@ -125,7 +125,7 @@ export class AuthController implements OnModuleInit {
   @Get('me')
   async me(@Headers('authorization') authorization: string) {
     const token = authorization?.split(' ')[1];
-    if (!token || token.trim() === '' || token.startsWith('Bearer ') === false) {
+    if (!token || token.trim() === '') {
       throw new BadRequestException('Authorization header is missing or invalid');
     }
 
@@ -133,11 +133,11 @@ export class AuthController implements OnModuleInit {
       secret: process.env.JWT_SECRET || 'secret',
     });
 
-    console.log('Decoded user from token:', user);
+    console.log('Decoded user from token:', user.sub);
     try {
       return await firstValueFrom(
         this.authService.me({
-          user_id: user.id,
+          userId: user.sub,
         }),
       );
     } catch( err: any){
