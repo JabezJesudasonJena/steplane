@@ -10,7 +10,7 @@ export class CreateAuthDto {
     @IsString()
     @IsNotEmpty()
     @MinLength(6)
-    passhash: string;
+    password: string;
 
     @IsEmail()
     @IsNotEmpty()
