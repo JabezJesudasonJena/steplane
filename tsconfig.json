@@ -29,6 +29,12 @@
       "@app/database/*": [
         "./libs/database/src/*"
       ],
+      "@app/jwt": [
+        "./libs/jwt/src/index.ts"
+      ],
+      "@app/jwt/*": [
+        "./libs/jwt/src/*"
+      ],
       "@app/proto": [
         "./libs/proto/src/index.ts"
       ],
@@ -44,6 +50,9 @@
     },
     {
       "path": "./apps/auth/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/orgs/tsconfig.app.json"
     },
     {
       "path": "./tsconfig.spec.json"

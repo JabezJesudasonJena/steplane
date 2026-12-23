@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package orgs;
+
+service OrgsService {
+    rpc CreateOrg(CreateOrgRequest) returns (CreateOrgResponse);
+    rpc GetOrg(GetOrgRequest) returns (GetOrgResponse);
+}
+
+message CreateOrgRequest {
+    string name = 1;
+    string desc = 2;
+}
+
+message CreateOrgResponse {
+    string name = 1;
+    string desc = 2;
+    string code  = 3;
+    string owner_id = 4;
+}
+
+message GetOrgRequest {
+    string org_id = 1;
+}
+
+

@@ -32,6 +32,24 @@
         "tsConfigPath": "libs/database/tsconfig.lib.json"
       }
     },
+    "jwt": {
+      "type": "library",
+      "root": "libs/jwt",
+      "entryFile": "index",
+      "sourceRoot": "libs/jwt/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/jwt/tsconfig.lib.json"
+      }
+    },
+    "orgs": {
+      "type": "application",
+      "root": "apps/orgs",
+      "entryFile": "main",
+      "sourceRoot": "apps/orgs/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/orgs/tsconfig.app.json"
+      }
+    },
     "proto": {
       "type": "library",
       "root": "libs/proto",
