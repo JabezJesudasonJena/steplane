@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import {orgs, members} from '../../../libs/database/schema/index.js';
+import { eq, and } from 'drizzle-orm';
 
 @Injectable()
 export class OrgsService {
@@ -46,5 +47,23 @@ export class OrgsService {
       throw new Error('Error occurred while creating organization');
     }
 
+  }
+
+
+  async getOrgById(orgId: string) {
+    this.logger.log(`Retrieving organization with ID: ${orgId}`);
+    // Implement the logic to retrieve the organization by ID
+    // For example, you can call a method in the database service to fetch the organization
+    return await this.databaseService.db.select().from(orgs).where(eq(orgs.id, orgId));
+  }
+
+  async getOrgByUserId(userId: string) {
+    this.logger.log(`Retrieving organization for user ID: ${userId}`);
+    // It should join the members table to find the organization associated with the user and the user should be admin of the organization
+    return await this.databaseService.db
+      .select({id : orgs.id, name: orgs.name, desc: orgs.desc, code: orgs.code})
+      .from(orgs)
+      .innerJoin(members, eq(orgs.id, members.orgid))
+      .where(eq(members.userid, userId))
   }
 }

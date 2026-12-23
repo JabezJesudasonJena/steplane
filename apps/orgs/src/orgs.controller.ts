@@ -21,4 +21,12 @@ export class OrgsController {
     return await this.orgsService.getOrgById(orgId);
   }
 
+  @GrpcMethod('OrgsService', 'GetOrgByUserId')
+  async getOrgByUserId(request: { userId: string }) {
+    const { userId } = request;
+    // Implement the logic to retrieve the organization by user ID
+    // For example, you can call a method in OrgsService to fetch the organization
+    return await this.orgsService.getOrgByUserId(userId);
+  }
+
 }

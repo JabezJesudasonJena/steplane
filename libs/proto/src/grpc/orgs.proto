@@ -5,11 +5,28 @@ package orgs;
 service OrgsService {
     rpc CreateOrg(CreateOrgRequest) returns (CreateOrgResponse);
     rpc GetOrg(GetOrgRequest) returns (GetOrgResponse);
+    rpc GetOrgByUserId(GetOrgByUserIdRequest) returns (GetOrgResponse);
 }
 
 message CreateOrgRequest {
     string name = 1;
     string desc = 2;
+}
+
+message GetOrgRequest {
+    string org_id = 1;
+}
+
+message GetOrgResponse {
+    string id = 1;
+    string name = 2;
+    string desc = 3;
+    string code = 4;
+    string owner_id = 5;
+}
+
+message GetOrgByUserIdRequest {
+    string user_id = 1;
 }
 
 message CreateOrgResponse {
